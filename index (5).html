@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ManhwaVerse - Discover Your Next Story</title>
+<meta name="claude:search" content="Preview of an anime, manga, manhwa and manhua recommendation website. Visitors filter recommendations by category and read latest updates in a dark design.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}:root{color-scheme:dark}html{scroll-behavior:smooth}
+body{background:#0b0c10;color:#fff;font-family:Arial,sans-serif}a{color:inherit;text-decoration:none}
+header{padding:18px 6%;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;background:#111219;border-bottom:1px solid #292b35;position:sticky;top:env(safe-area-inset-top,0px);z-index:9}
+.logo{font-size:22px;font-weight:bold}span.a,h1 span,h2 span{color:#c4ff54}nav{display:flex;gap:20px;font-size:14px;color:#ccc}
+.hero{padding:80px 8%;background:radial-gradient(circle at 85% 40%,#442c6d,transparent 35%),#101119}
+h1{font-size:clamp(40px,6vw,70px);max-width:750px;line-height:1.1}.hero p{color:#aaa;margin:20px 0 30px;line-height:1.7}
+.btn{display:inline-block;background:#c4ff54;color:#111;padding:14px 22px;border-radius:5px;font-weight:bold}
+section.s{padding:55px 6%}h2{font-size:30px;margin-bottom:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}.tabs button{background:#191b25;border:1px solid #343641;color:#fff;padding:11px 18px;border-radius:4px;cursor:pointer}.tabs button.on{background:#c4ff54;color:#111}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:#171923;border:1px solid #292b35;border-radius:7px;overflow:hidden}.cover{height:200px;display:grid;place-items:center;font-size:60px;color:#d6c9ff;background:linear-gradient(140deg,#49336a,#171923)}
+.card div+div{padding:12px}.card p{color:#aaa;font-size:13px;line-height:1.6;margin-top:8px}
+.g{min-height:180px;padding:18px;display:flex;flex-direction:column;justify-content:end;border-radius:7px;background:linear-gradient(140deg,#49336a,#171923);cursor:pointer;border:0;color:#fff;text-align:left}.g b{font-size:22px;color:#c4ff54}
+.up{padding:18px;background:#171923;border-bottom:1px solid #30313b;display:flex;justify-content:space-between;gap:14px}.up p{font-size:12px;color:#aaa;margin-top:6px}.up span{color:#c4ff54;font-size:11px}
+footer{padding:45px 8%;background:#08090d;text-align:center;color:#aaa;font-size:13px}details{margin:12px 0;line-height:1.6}summary{cursor:pointer;color:#fff}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header><a class="logo" href="#home">MANHWA<span class="a">VERSE</span></a><nav><a href="#home">Home</a><a href="#recommendations">Recommendations</a><a href="#latest">Latest Updates</a></nav></header>
+<main id="home">
+<section class="hero"><h1>Discover Your Next <span>Favourite Story.</span></h1><p>Explore the best Anime, Manhwa, Manhua and Manga recommendations.</p><a class="btn" href="#recommendations">Explore Now ↗</a></section>
+<section class="s" id="recommendations"><h2>Recommendations <span>.</span></h2><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
+<section class="s" style="background:#111219"><h2>Explore Categories <span>.</span></h2><div class="grid" id="cats"></div></section>
+<section class="s" id="latest"><h2>Latest Updates <span>.</span></h2>
+<div class="up"><div><b>Solo Leveling Recommendation</b><p>Check out our latest manhwa recommendation.</p></div><span>MANHWA<br>2026-12-13</span></div>
+<div class="up"><div><b>New Anime Recommendation</b><p>Discover another anime to add to your watchlist.</p></div><span>ANIME<br>2026-12-13</span></div></section>
+</main>
+<footer>
+<details><summary>About</summary>ManhwaVerse helps fans discover anime, manga, manhwa and manhua through recommendations and original reviews.</details>
+<details><summary>Contact</summary>your-email@example.com</details>
+<details><summary>Privacy Policy</summary>This website may use cookies, analytics and advertising services. Update this to describe the services actually used.</details>
+<details><summary>Disclaimer</summary>ManhwaVerse is an independent fan website, not affiliated with studios or publishers. Trademarks belong to their owners.</details>
+<p>© 2026 ManhwaVerse. All rights reserved.</p></footer>
+<script>
+const items=[["Solo Leveling","Manhwa","A weak hunter becomes the strongest hunter."],["The Beginning After The End","Manhwa","A king is reborn into a world of magic."],["Magic Emperor","Manhua","A powerful emperor gets another chance."],["One Piece","Manga","Luffy begins his journey to become Pirate King."],["Attack on Titan","Anime","Humanity fights for survival."],["Demon Slayer","Anime","Tanjiro fights demons to save his sister."]];
+const $=id=>document.getElementById(id),cats=["All","Manhwa","Manhua","Manga","Anime"];
+function show(c){$("grid").innerHTML=items.filter(i=>c==="All"||i[1]===c).map(i=>`<article class="card"><div class="cover">漫</div><div><h3>${i[0]}</h3><p>${i[2]}</p></div></article>`).join("");
+ [...$("tabs").children].forEach(b=>b.className=b.textContent===c?"on":"")}
+cats.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>show(c);$("tabs").append(b)});
+cats.slice(1).forEach(c=>{const b=document.createElement("button");b.className="g";b.innerHTML="<b>"+c.toUpperCase()+"</b>";b.onclick=()=>{show(c);$("recommendations").scrollIntoView()};$("cats").append(b)});
+show("All");
+</script></body></html>
